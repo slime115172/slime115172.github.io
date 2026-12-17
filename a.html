@@ -1,570 +1,132 @@
-
-<!DOCTYPE html>
-<html lang="zh-TW">
+html = r'''<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUN LAND｜夢幻寵物樂園</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUN LAND｜寵物樂園</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:"Microsoft JhengHei",sans-serif;
-  background:#f5efff;
-  color:#51456c;
-}
-header{
-  background:#9b83d7;
-  color:white;
-  padding:20px;
-  text-align:center;
-}
-header h1{margin:0;font-size:30px}
-nav{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:14px;
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:2;
-}
-button,select,input{
-  font:inherit;
-}
-nav button,.btn{
-  border:0;
-  border-radius:12px;
-  padding:11px 16px;
-  background:#e8ddff;
-  color:#59447f;
-  cursor:pointer;
-}
-nav button.active,.btn.primary{
-  background:#9275d0;
-  color:white;
-}
-button:hover{filter:brightness(.96)}
-main{
-  max-width:1000px;
-  margin:25px auto;
-  padding:0 16px 40px;
-}
-.panel{
-  background:white;
-  padding:22px;
-  border-radius:20px;
-  margin-bottom:20px;
-  box-shadow:0 5px 20px #7660a51a;
-}
-h2{margin-top:0}
-.hidden{display:none!important}
-.pet-display{
-  text-align:center;
-  padding:25px;
-  border-radius:20px;
-  background:linear-gradient(145deg,#f1e9ff,#e4f1ff);
-}
-.pet-avatar{
-  width:145px;
-  height:145px;
-  border-radius:50%;
-  margin:12px auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:78px;
-  box-shadow:0 8px 20px #74649a30;
-  animation:bob 2.5s infinite ease-in-out;
-}
-@keyframes bob{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:15px 0;
-}
-.stat{
-  background:#f6f1ff;
-  padding:12px;
-  border-radius:12px;
-  text-align:center;
-}
-.bar{
-  height:13px;
-  border-radius:20px;
-  background:#e8e2f2;
-  overflow:hidden;
-  margin:8px 0;
-}
-.bar div{
-  height:100%;
-  background:#a48ae1;
-  transition:width .3s;
-}
-.actions,.choices{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin-top:15px;
-}
-.field{
-  margin:14px 0;
-}
-.field label{
-  display:block;
-  margin-bottom:7px;
-  font-weight:bold;
-}
-.field input,.field select{
-  width:100%;
-  padding:12px;
-  border:1px solid #ddd2f0;
-  border-radius:10px;
-  background:white;
-  color:#51456c;
-}
-.color-options{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.color-choice{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  border:3px solid white;
-  box-shadow:0 0 0 1px #ccc;
-  cursor:pointer;
-}
-.color-choice.selected{
-  box-shadow:0 0 0 3px #9578d3;
-}
-.preview{
-  text-align:center;
-  padding:15px;
-  background:#f7f3ff;
-  border-radius:16px;
-}
-.preview .pet-avatar{width:110px;height:110px;font-size:60px}
-.collection{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-  gap:12px;
-}
-.pet-card{
-  background:#f6f1ff;
-  border:2px solid transparent;
-  border-radius:15px;
-  padding:15px 8px;
-  text-align:center;
-  cursor:pointer;
-}
-.pet-card.selected{border-color:#9578d3}
-.pet-card .mini{
-  font-size:42px;
-  margin:8px;
-}
-.message{
-  min-height:28px;
-  text-align:center;
-  color:#8564bf;
-  font-weight:bold;
-  margin-top:15px;
-}
-footer{text-align:center;padding:25px;color:#998bad}
-@media(max-width:550px){
-  .stats{grid-template-columns:1fr 1fr}
-  header h1{font-size:24px}
-  nav button{padding:9px;font-size:13px}
-}
+:root{--bg:#fff8f1;--ink:#493c59;--pink:#ff8fb1;--purple:#9b87f5;--mint:#8edcc4;--yellow:#ffd879;--card:#fff;--line:#f0e4ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8f1,#f3f0ff);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(110deg,#ffb6c9,#c7baff);color:#fff}
+header h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:3px}header p{margin:6px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;background:#fff9;backdrop-filter:blur(10px);z-index:5}
+button,select,input{font:inherit}button{border:0;border-radius:14px;padding:10px 15px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.tab{background:white;color:var(--ink);border:1px solid var(--line)}.tab.active{background:var(--purple);color:white}
+main{max-width:1100px;margin:18px auto;padding:0 14px}.panel{background:#ffffffdf;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px #7865a012}
+h2{margin:0 0 12px}h3{margin:8px 0}.muted{color:#887c94;font-size:.9rem}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.pet,.item,.game{background:white;border:1px solid var(--line);border-radius:18px;padding:13px;text-align:center}.pet .emoji{font-size:48px}.pet.selected{outline:3px solid var(--pink)}.pet button,.item button,.game button{margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{max-width:100%}input,select{padding:10px;border:1px solid #e5d8eb;border-radius:12px;background:white;color:var(--ink)}.bar{height:12px;border-radius:20px;background:#eee;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#83d9b8,#8f8cf5)}
+.bigpet{text-align:center;padding:20px}.bigpet .emoji{font-size:100px}.hidden{display:none!important}.notice{background:#fff4d7;padding:12px;border-radius:14px}.success{background:#e5fff4;padding:12px;border-radius:14px}
+footer{text-align:center;padding:24px;color:#968ba0}
+#gameArea{min-height:150px;margin-top:12px}.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px}.memorygrid button{font-size:28px;background:#f1eaff;color:#493c59;min-height:65px}
+.board{display:grid;grid-template-columns:repeat(15, minmax(14px,1fr));max-width:450px;gap:2px;background:#d8b47b;padding:5px;border-radius:8px}.board button{padding:0;border-radius:2px;background:#f9e2b8;color:#4b3c2b;aspect-ratio:1;font-size:12px}
+#tetris{background:#221d35;border-radius:10px;display:block;max-width:100%;margin:auto}
+.shopsecret{background:linear-gradient(135deg,#282047,#704c91);color:white;border:2px solid #d8b9ff}.shopsecret button{background:#f5d77e;color:#493c59}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>🌈 FUN LAND</h1>
-  <p>我的夢幻寵物樂園 🐾</p>
-</header>
-
+<header><h1>🌈 FUN LAND</h1><p>養育可愛夥伴，收集配件，探索魔法樂園！</p></header>
 <nav>
-  <button class="active" data-tab="home">🏡 寵物樂園</button>
-  <button data-tab="create">🎨 創造寵物</button>
-  <button data-tab="collection">📖 寵物圖鑑</button>
+<button class="tab active" data-tab="home">🐾 寵物之家</button><button class="tab" data-tab="adopt">🥚 領養寵物</button><button class="tab" data-tab="games">🎮 小遊戲</button><button class="tab" data-tab="shop">🎀 配件商店</button><button class="tab" data-tab="collection">📖 寵物圖鑑</button><button class="tab" data-tab="ending">🌌 終極收藏</button>
 </nav>
-
 <main>
-
-<section id="home" class="tab">
-  <div class="panel">
-    <h2>🐾 我的寵物</h2>
-    <div id="empty">還沒有寵物，快去創造你的第一隻夥伴吧！</div>
-    <div id="petArea" class="hidden">
-      <div class="pet-display">
-        <div id="petAvatar" class="pet-avatar">🐣</div>
-        <h2 id="petName">小寵物</h2>
-        <div id="petStage">🥚 蛋期</div>
-        <p id="petPersonality">期待與你相遇！</p>
-      </div>
-
-      <div class="stats">
-        <div class="stat">❤️ 親密度
-          <div id="love">0</div>
-        </div>
-        <div class="stat">🍎 飽足感
-          <div id="food">50</div>
-        </div>
-        <div class="stat">😊 快樂值
-          <div id="happy">50</div>
-        </div>
-      </div>
-
-      <h3>🌱 成長進度</h3>
-      <div class="bar"><div id="growthBar"></div></div>
-      <p id="growthText">0 / 60 經驗值</p>
-
-      <div class="actions">
-        <button class="btn" onclick="care('feed')">🍎 餵食</button>
-        <button class="btn" onclick="care('pat')">❤️ 摸摸</button>
-        <button class="btn" onclick="care('play')">🧸 玩耍</button>
-        <button class="btn" onclick="care('sleep')">💤 睡覺</button>
-      </div>
-      <div id="message" class="message"></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>🏡 我的寵物收藏</h2>
-    <div id="homeCollection" class="collection"></div>
-  </div>
+<section id="home" class="view">
+<div class="panel"><h2>我的 FUN LAND</h2><div class="stats"><span class="pill" id="petCount">🐾 0 / 15</span><span class="pill" id="tokenCount">🎟️ 0 代幣</span><span class="pill" id="energyTotal">⚡ 體力</span></div><p class="muted">第一隻寵物成長到第三階段可養 5 隻；第四階段可養滿 15 隻。</p></div>
+<div class="panel" id="activePanel"></div><div class="panel"><h2>我的寵物</h2><div id="petList" class="grid"></div></div>
 </section>
-
-<section id="create" class="tab hidden">
-  <div class="panel">
-    <h2>✨ 創造你的專屬寵物</h2>
-
-    <div class="preview">
-      <div id="previewAvatar" class="pet-avatar">🐰</div>
-      <h3 id="previewName">我的寵物</h3>
-      <p>即時預覽你的創作！</p>
-    </div>
-
-    <div class="field">
-      <label>🐾 寵物名字</label>
-      <input id="nameInput" maxlength="16"
-        placeholder="幫寵物取個名字"
-        oninput="updatePreview()">
-    </div>
-
-    <div class="field">
-      <label>① 選擇寵物種類</label>
-      <select id="species" onchange="updatePreview()">
-        <option value="🐰">兔子 🐰</option>
-        <option value="🐱">貓咪 🐱</option>
-        <option value="🐻">小熊 🐻</option>
-        <option value="🦊">狐狸 🦊</option>
-        <option value="🐶">狗狗 🐶</option>
-        <option value="🐼">熊貓 🐼</option>
-        <option value="🐸">青蛙 🐸</option>
-        <option value="🐉">小龍 🐉</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>② 選擇身體顏色</label>
-      <div id="colors" class="color-options"></div>
-    </div>
-
-    <div class="field">
-      <label>③ 選擇外觀風格</label>
-      <select id="style" onchange="updatePreview()">
-        <option value="🍡 Q版可愛風">🍡 Q版可愛風</option>
-        <option value="🎨 手繪插畫風">🎨 手繪插畫風</option>
-        <option value="👾 像素遊戲風">👾 像素遊戲風</option>
-        <option value="✨ 奇幻魔法風">✨ 奇幻魔法風</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>④ 選擇配件</label>
-      <select id="accessory" onchange="updatePreview()">
-        <option value="">不戴配件</option>
-        <option value="🎀">🎀 蝴蝶結</option>
-        <option value="👑">👑 皇冠</option>
-        <option value="🧣">🧣 圍巾</option>
-        <option value="⭐">⭐ 星星髮夾</option>
-        <option value="🪽">🪽 小翅膀</option>
-        <option value="🌸">🌸 花朵</option>
-      </select>
-    </div>
-
-    <div class="actions">
-      <button class="btn" onclick="randomPet()">🎲 隨機生成</button>
-      <button class="btn primary" onclick="createPet()">💜 創造我的寵物</button>
-    </div>
-    <div id="createMessage" class="message"></div>
-  </div>
-</section>
-
-<section id="collection" class="tab hidden">
-  <div class="panel">
-    <h2>📖 我的寵物圖鑑</h2>
-    <p>收藏所有你創造的小夥伴！</p>
-    <div id="bookCollection" class="collection"></div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  FUN LAND © 2026 ｜ 每一份陪伴都值得珍惜 💜
-</footer>
-
+<section id="adopt" class="view hidden"><div class="panel"><h2>🥚 領養你的夥伴</h2><p class="muted" id="adoptHint">第一次進入遊戲，免費領養第一隻寵物！</p>
+<div class="row"><select id="speciesGroup"></select><select id="species"></select><select id="color"><option>奶油白</option><option>粉紅</option><option>天空藍</option><option>薄荷綠</option><option>薰衣草紫</option><option>焦糖棕</option><option>彩虹</option></select><select id="style"><option>軟萌風</option><option>森林風</option><option>夢幻風</option><option>酷炫風</option></select><input id="petName" maxlength="12" placeholder="幫寵物取名字"></div>
+<p><button id="adoptBtn">💗 免費領養／新增寵物</button> <button class="tab" id="randomBtn">🎲 隨機選一隻</button></p><p class="muted">種類超過 100 種，名字、顏色與風格都可以自訂。</p></div></section>
+<section id="games" class="view hidden"><div class="panel"><h2>🎮 小遊戲樂園</h2><p>玩小遊戲可獲得體力與配件代幣。每場完成至少獲得 1 枚代幣；表現越好，獎勵越多。</p><div class="stats"><span class="pill">⚡ 體力恢復：5～12</span><span class="pill">🎟️ 代幣：1～4</span></div><div class="grid" id="gameList"></div><div id="gameArea"></div></div></section>
+<section id="shop" class="view hidden"><div class="panel"><h2>🎀 配件商店</h2><p>目前代幣：<b id="shopTokens">0</b> 🎟️　已擁有配件可免費裝備到目前選取的寵物。</p><div id="shopList" class="grid"></div></div></section>
+<section id="collection" class="view hidden"><div class="panel"><h2>📖 寵物圖鑑</h2><p id="collectionText"></p><div id="collectionList" class="grid"></div></div></section>
+<section id="ending" class="view hidden"><div class="panel shopsecret" style="text-align:center;padding:28px"><div style="font-size:64px">🌌💎✨</div><h2>永恆之心</h2><p>FUN LAND 的終極神祕物品</p><h1>520 🎟️</h1><p>購買條件：擁有 15 隻寵物，並持有至少 520 枚配件代幣。</p><p id="endingStatus"></p><button id="buySecret">購買永恆之心</button><div id="unlocked" class="hidden"><h2>🏆 恭喜！普通版主線通關！</h2><p>你已解鎖 FUN LAND 特別版。你的寵物與收藏都會保留！</p><div style="font-size:48px">🌈🏰🐉👑</div><h3>特別版內容已開啟</h3><p>彩虹島・寵物城堡・傳說外觀・收藏家紀念冊</p></div></div></section>
+</main><footer>FUN LAND · 你的寵物永遠在這裡等你 💗</footer>
 <script>
-const colorList = [
-  {name:"粉紅",value:"#ffc8dc"},
-  {name:"天空藍",value:"#b9ddff"},
-  {name:"薰衣草",value:"#d6c4ff"},
-  {name:"奶油黃",value:"#fff0b8"},
-  {name:"薄荷綠",value:"#bdebd2"},
-  {name:"奶茶色",value:"#e8cbb1"},
-  {name:"白色",value:"#ffffff"},
-  {name:"紫羅蘭",value:"#bd9ce9"}
+const groups={
+"森林動物":["兔子","狐狸","小熊","松鼠","刺蝟","小鹿","浣熊","水獺","狼","山貓","鼴鼠","獾","貂","樹懶","小野豬"],
+"貓咪家族":["橘貓","白貓","黑貓","虎斑貓","布偶貓","三花貓","英短貓","波斯貓","暹羅貓","賓士貓","金漸層","銀漸層","摺耳貓","長毛貓","小豹貓"],
+"狗狗家族":["柴犬","柯基","貴賓狗","黃金獵犬","哈士奇","博美","臘腸狗","米格魯","邊境牧羊犬","吉娃娃","雪納瑞","薩摩耶","法鬥","拉布拉多","大白熊犬"],
+"海洋生物":["海豚","小鯨魚","海豹","企鵝","海獺","小丑魚","水母","海龜","章魚","鯊魚寶寶","海馬","魟魚","白鯨","寄居蟹","海星"],
+"天空生物":["小麻雀","鸚鵡","天鵝","貓頭鷹","小雞","孔雀","蜂鳥","烏鴉","老鷹","粉紅火烈鳥","蝴蝶","蜜蜂","小鴨","信天翁","藍鳥"],
+"魔法生物":["獨角獸","小飛龍","龍寶寶","鳳凰","精靈兔","星星狐","月亮貓","雲朵羊","彩虹鹿","糖果龍","水晶鳥","魔法熊","星塵精靈","夢境蝶","小魔怪"],
+"奇幻生物":["麒麟","獅鷲","九尾狐","小妖精","史萊姆","哥布林","小雪怪","樹精","石像鬼","夢魘馬","小海怪","精靈龍","幻影貓","棉花糖怪","獨眼寶寶"],
+"可愛小動物":["熊貓","青蛙","倉鼠","龍貓","天竺鼠","兔鼠","小羊","小豬","小牛","小馬","小象","小猴子","無尾熊","袋鼠","羊駝"]
+};
+const emojis={"森林動物":"🦊","貓咪家族":"🐱","狗狗家族":"🐶","海洋生物":"🐬","天空生物":"🐦","魔法生物":"🦄","奇幻生物":"🐲","可愛小動物":"🐼"};
+const accessories=[
+["兔兔耳罩","🎧",10],["花朵髮夾","🌼",12],["愛心墨鏡","🕶️",15],["蝴蝶結項圈","🎀",18],["毛茸茸毛衣","🧥",25],["迷你背包","🎒",28],["精靈翅膀","🪽",35],["彩虹獨角獸角","🌈",45],["黃金皇冠","👑",60],["星星光環","💫",80],["櫻花雨傘","🌸",22],["魔法掃帚","🪄",32],["小惡魔尾巴","〰️",38],["珍珠項鍊","📿",42],["太空頭盔","🪐",55],["水晶權杖","🔮",65],["星月披風","🌙",75],["皇家禮服","👗",90],["彩虹尾巴","🌈",100],["永恆之冠","💎",150]
 ];
-
-let pets = [];
-let activeId = null;
-let selectedColor = colorList[2].value;
-
-function save(){
-  localStorage.setItem("funLandPets",JSON.stringify(pets));
-  localStorage.setItem("funLandActive",activeId);
-}
-
-function load(){
-  try{
-    pets=JSON.parse(localStorage.getItem("funLandPets"))||[];
-    activeId=localStorage.getItem("funLandActive");
-  }catch(e){
-    pets=[];
-    activeId=null;
-  }
-  if(!pets.some(p=>p.id===activeId)) activeId=pets[0]?.id||null;
-  render();
-}
-
-function current(){
-  return pets.find(p=>p.id===activeId);
-}
-
-function stage(p){
-  if(p.xp>=60) return {name:"成年期",emoji:p.species,limit:60};
-  if(p.xp>=30) return {name:"成長期",emoji:p.species,limit:60};
-  if(p.xp>=10) return {name:"幼年期",emoji:p.species,limit:60};
-  return {name:"蛋期",emoji:"🥚",limit:60};
-}
-
-function avatar(p){
-  const s=stage(p);
-  if(s.name==="蛋期") return "🥚";
-  return s.emoji;
-}
-
+let data=JSON.parse(localStorage.getItem("funland_v2")||"null")||{pets:[],active:null,tokens:0,owned:[],unlocked:false,seen:[]};
+let currentGame=null,gameRewarded=false;
+const allSpecies=Object.entries(groups).flatMap(([g,arr])=>arr.map(n=>({name:n,group:g,emoji:emojis[g]})));
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("funland_v2",JSON.stringify(data));render()}
+function stage(p){return p.xp>=60?4:p.xp>=30?3:p.xp>=10?2:1}
+function stageName(n){return ["","蛋期","幼年期","成長期","成年期"][n]}
+function limit(){if(!data.pets.length)return 1;let s=stage(data.pets.find(p=>p.id===data.pets[0].id));return s>=4?15:s>=3?5:1}
+function active(){return data.pets.find(p=>p.id===data.active)||data.pets[0]}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
-  const p=current();
-  document.getElementById("empty").classList.toggle("hidden",!!p);
-  document.getElementById("petArea").classList.toggle("hidden",!p);
-
-  if(p){
-    const s=stage(p);
-    const avatarEl=document.getElementById("petAvatar");
-    avatarEl.textContent=avatar(p)+(p.accessory||"");
-    avatarEl.style.background=p.color;
-    document.getElementById("petName").textContent=p.name;
-    document.getElementById("petStage").textContent=
-      "🌱 "+s.name+" ｜ "+p.style;
-    document.getElementById("petPersonality").textContent=
-      "已經陪伴你 "+p.days+" 次互動 💜";
-    document.getElementById("love").textContent=p.love;
-    document.getElementById("food").textContent=p.food;
-    document.getElementById("happy").textContent=p.happy;
-    document.getElementById("growthBar").style.width=
-      Math.min(p.xp/60*100,100)+"%";
-    document.getElementById("growthText").textContent=
-      p.xp+" / 60 經驗值";
-  }
-
-  renderCollection();
+ $("petCount").textContent=`🐾 ${data.pets.length} / ${limit()}`;$("tokenCount").textContent=`🎟️ ${data.tokens} 代幣`;$("energyTotal").textContent=`⚡ ${data.pets.reduce((a,p)=>a+p.energy,0)} 總體力`;
+ $("shopTokens").textContent=data.tokens;
+ let p=active();
+ $("activePanel").innerHTML=p?`<h2>目前陪伴：${escapeHTML(p.name)}</h2><div class="bigpet"><div class="emoji">${p.emoji}</div><h2>${escapeHTML(p.name)} ${p.accessory?escapeHTML(p.accessory):""}</h2><p>${escapeHTML(p.species)}・${escapeHTML(p.color)}・${escapeHTML(p.style)}</p><p>階段：${stageName(stage(p))}　成長值：${p.xp}</p><div class="bar"><span style="width:${p.energy}%"></span></div><p>⚡ 體力 ${p.energy}/100</p><div class="row" style="justify-content:center"><button onclick="interact('摸摸',5,2)">摸摸 -5</button><button onclick="interact('說話',5,2)">說話 -5</button><button onclick="interact('玩耍',15,5)">玩耍 -15</button><button onclick="interact('餵食',0,3)">餵食</button><button onclick="sleepPet()">睡覺＋30</button></div></div>`:`<h2>歡迎來到 FUN LAND！</h2><p>先免費領養你的第一隻寵物吧！</p><button onclick="tab('adopt')">開始領養</button>`;
+ $("petList").innerHTML=data.pets.map(x=>`<div class="pet ${p&&x.id===p.id?'selected':''}"><div class="emoji">${x.emoji}</div><b>${escapeHTML(x.name)}</b><p>${escapeHTML(x.species)}・${stageName(stage(x))}</p><p>⚡ ${x.energy}/100</p><button onclick="selectPet('${x.id}')">選取</button></div>`).join("")||"<p>還沒有寵物，快去領養吧！</p>";
+ $("collectionText").textContent=`已領養 ${data.pets.length} 隻；種類圖鑑已遇見 ${data.seen.length} / ${allSpecies.length} 種。`;
+ $("collectionList").innerHTML=allSpecies.map(x=>`<div class="pet"><div class="emoji">${data.seen.includes(x.name)?x.emoji:"❔"}</div><b>${data.seen.includes(x.name)?x.name:"尚未發現"}</b><p>${x.group}</p></div>`).join("");
+ $("shopList").innerHTML=accessories.map(([n,e,c])=>`<div class="item"><div style="font-size:38px">${e}</div><b>${n}</b><p>${c} 🎟️</p>${data.owned.includes(n)?`<button onclick="equip('${n}')">裝備</button>`:`<button onclick="buyAccessory('${n}')">兌換</button>`}</div>`).join("");
+ let can=data.pets.length>=15&&data.tokens>=520;
+ $("endingStatus").textContent=data.unlocked?"已解鎖特別版！":can?"條件達成！可以購買永恆之心。":`目前進度：寵物 ${data.pets.length}/15；代幣 ${data.tokens}/520。`;
+ $("buySecret").disabled=!can||data.unlocked;$("unlocked").classList.toggle("hidden",!data.unlocked);
+ $("adoptHint").textContent=data.pets.length?`目前可養 ${limit()} 隻；已擁有 ${data.pets.length} 隻。第一隻寵物達到成年期可解鎖 15 隻。`:"首次領養完全免費！";
 }
-
-function renderCollection(){
-  const html=pets.map(p=>`
-    <div class="pet-card ${p.id===activeId?"selected":""}"
-      onclick="selectPet('${p.id}')">
-      <div class="mini">${avatar(p)}${p.accessory||""}</div>
-      <strong>${escapeHTML(p.name)}</strong>
-      <div>${stage(p).name}</div>
-    </div>
-  `).join("");
-
-  document.getElementById("homeCollection").innerHTML=
-    html||"還沒有收藏的寵物。";
-  document.getElementById("bookCollection").innerHTML=
-    html||"你的圖鑑還是空的喔！";
-}
-
-function escapeHTML(str){
-  return String(str).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function selectPet(id){
-  activeId=id;
-  save();
-  render();
-  showTab("home");
-}
-
-function care(action){
-  const p=current();
-  if(!p)return;
-
-  let msg="";
-  if(action==="feed"){
-    p.food=Math.min(100,p.food+15);
-    p.xp+=3;
-    msg="🍎 好好吃！謝謝你照顧我！";
-  }
-  if(action==="pat"){
-    p.love=Math.min(100,p.love+10);
-    p.xp+=3;
-    msg="❤️ 好溫暖！我最喜歡你的摸摸！";
-  }
-  if(action==="play"){
-    p.happy=Math.min(100,p.happy+15);
-    p.xp+=5;
-    msg="🧸 今天玩得好開心！";
-  }
-  if(action==="sleep"){
-    p.food=Math.max(0,p.food-3);
-    p.happy=Math.min(100,p.happy+8);
-    p.xp+=2;
-    msg="💤 睡了一個舒服的覺！";
-  }
-
-  p.xp=Math.min(60,p.xp);
-  p.days++;
-  document.getElementById("message").textContent=msg;
-
-  save();
-  render();
-}
-
-function makeColors(){
-  document.getElementById("colors").innerHTML=
-    colorList.map(c=>`
-      <button class="color-choice ${selectedColor===c.value?"selected":""}"
-        style="background:${c.value}"
-        title="${c.name}"
-        aria-label="${c.name}"
-        onclick="chooseColor('${c.value}')"></button>
-    `).join("");
-}
-
-function chooseColor(color){
-  selectedColor=color;
-  makeColors();
-  updatePreview();
-}
-
-function updatePreview(){
-  const emoji=document.getElementById("species").value;
-  const accessory=document.getElementById("accessory").value;
-  const name=document.getElementById("nameInput").value||"我的寵物";
-  const el=document.getElementById("previewAvatar");
-
-  el.textContent=emoji+accessory;
-  el.style.background=selectedColor;
-  document.getElementById("previewName").textContent=name;
-}
-
-function randomPet(){
-  const species=document.getElementById("species");
-  const style=document.getElementById("style");
-  const accessory=document.getElementById("accessory");
-  const names=["星星","奶糖","布丁","泡泡","棉花","月月"];
-
-  species.selectedIndex=Math.floor(Math.random()*species.options.length);
-  style.selectedIndex=Math.floor(Math.random()*style.options.length);
-  accessory.selectedIndex=Math.floor(Math.random()*accessory.options.length);
-  selectedColor=colorList[Math.floor(Math.random()*colorList.length)].value;
-  document.getElementById("nameInput").value=
-    names[Math.floor(Math.random()*names.length)];
-  makeColors();
-  updatePreview();
-  document.getElementById("createMessage").textContent=
-    "🎲 新的寵物組合誕生了！";
-}
-
+function tab(t){document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$(t).classList.remove("hidden");document.querySelectorAll(".tab[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));}
+document.querySelectorAll(".tab[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function fillGroups(){ $("speciesGroup").innerHTML=Object.keys(groups).map(g=>`<option>${g}</option>`).join("");fillSpecies()}
+function fillSpecies(){let g=$("speciesGroup").value;$("species").innerHTML=groups[g].map(n=>`<option>${n}</option>`).join("")}
+$("speciesGroup").onchange=fillSpecies;
 function createPet(){
-  const name=document.getElementById("nameInput").value.trim();
-  if(!name){
-    document.getElementById("createMessage").textContent=
-      "請先幫寵物取個名字喔！";
-    return;
-  }
-
-  const p={
-    id:Date.now().toString()+Math.random().toString(16).slice(2),
-    name:name,
-    species:document.getElementById("species").value,
-    color:selectedColor,
-    style:document.getElementById("style").value,
-    accessory:document.getElementById("accessory").value,
-    xp:0,
-    love:0,
-    food:50,
-    happy:50,
-    days:0
-  };
-
-  pets.push(p);
-  activeId=p.id;
-  save();
-  render();
-  showTab("home");
-
-  document.getElementById("createMessage").textContent=
-    "🎉 "+name+" 加入你的寵物樂園了！";
+ if(data.pets.length>=limit()){alert("寵物欄位已滿！先培養第一隻寵物到下一階段解鎖更多位置。");return}
+ let s=allSpecies.find(x=>x.name===$("species").value);if(!s)return;
+ let name=$("petName").value.trim()||s.name;
+ let p={id:Date.now()+"_"+Math.random().toString(16).slice(2),name,species:s.name,emoji:s.emoji,color:$("color").value,style:$("style").value,xp:0,energy:100,accessory:""};
+ data.pets.push(p);data.seen=[...new Set([...data.seen,s.name])];data.active=p.id;$("petName").value="";save();tab("home");
 }
-
-function showTab(tab){
-  document.querySelectorAll(".tab").forEach(el=>
-    el.classList.add("hidden")
-  );
-  document.getElementById(tab).classList.remove("hidden");
-
-  document.querySelectorAll("nav button").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.tab===tab);
-  });
+$("adoptBtn").onclick=createPet;
+$("randomBtn").onclick=()=>{let s=allSpecies[Math.floor(Math.random()*allSpecies.length)];$("speciesGroup").value=s.group;fillSpecies();$("species").value=s.name;$("petName").value=s.name+"寶寶"};
+function selectPet(id){data.active=id;save()}
+function interact(label,cost,xp){let p=active();if(!p)return;if(p.energy<cost){alert("體力不足！去小遊戲樂園玩一場，補充體力和代幣吧。");tab("games");return}p.energy-=cost;p.xp+=xp;save();alert(`${label}成功！成長值 +${xp}`)}
+function sleepPet(){let p=active();if(!p)return;p.energy=Math.min(100,p.energy+30);save()}
+function buyAccessory(n){let a=accessories.find(x=>x[0]===n);if(!a||data.tokens<a[2]){alert("代幣不足！去玩小遊戲賺取代幣吧。");return}data.tokens-=a[2];data.owned.push(n);save()}
+function equip(n){let p=active();if(!p){alert("請先領養寵物");return}p.accessory=p.accessory===n?"":accessories.find(x=>x[0]===n)[1];save()}
+$("buySecret").onclick=()=>{if(data.pets.length<15||data.tokens<520)return;data.tokens-=520;data.unlocked=true;save();tab("ending");};
+function reward(score=1){if(gameRewarded)return;gameRewarded=true;let p=active();if(p)p.energy=Math.min(100,p.energy+Math.min(12,5+score*2));data.tokens+=Math.min(4,1+score);save();$("gameArea").insertAdjacentHTML("beforeend",`<p class="success">🎉 完成遊戲！獲得體力 ${Math.min(12,5+score*2)}、配件代幣 ${Math.min(4,1+score)} 枚！</p>`)}
+const gameDefs=[["quiz","🧠","知識問答"],["memory","🃏","記憶翻牌"],["rps","✊","剪刀石頭布"],["gomoku","⚫","五子棋"],["tetris","🧱","俄羅斯方塊"],["math","🔢","數字快答"],["maze","🌀","迷宮挑戰"],["animal","🐾","動物猜猜看"]];
+$("gameList").innerHTML=gameDefs.map(g=>`<div class="game"><div style="font-size:34px">${g[1]}</div><b>${g[2]}</b><br><button onclick="startGame('${g[0]}')">開始遊戲</button></div>`).join("");
+function startGame(id){currentGame=id;gameRewarded=false;let a=$("gameArea");a.innerHTML="<h3>"+gameDefs.find(x=>x[0]===id)[2]+"</h3><div id='play'></div>";let p=$("play");
+ if(id==="quiz"){let qs=[["哪一種動物是哺乳類？",["海豚","鯊魚","章魚"],0],["植物通常利用什麼製造養分？",["月光","陽光","沙子"],1],["台灣最高的山是哪座？",["玉山","阿里山","陽明山"],0],["一年有幾個月？",["10","11","12"],2]];let q=qs[Math.floor(Math.random()*qs.length)];p.innerHTML=`<p>${q[0]}</p>`+q[1].map((x,i)=>`<button onclick="quizAnswer(${i},${q[2]})">${x}</button> `).join("")}
+ if(id==="animal"){let q=allSpecies[Math.floor(Math.random()*allSpecies.length)];p.innerHTML=`<p>提示：這是「${q.group}」的動物，圖示是 ${q.emoji}，猜猜看名稱？</p><input id="guess"><button onclick="guessAnimal('${q.name}')">回答</button>`;window.animalAnswer=q.name}
+ if(id==="rps"){p.innerHTML=["✊","✋","✌️"].map((x,i)=>`<button onclick="rps(${i})">${x}</button>`).join("")}
+ if(id==="memory"){let arr=["🐱","🐶","🐰","🦊","🐱","🐶","🐰","🦊"].sort(()=>Math.random()-.5);window.mem=arr;window.flips=[];p.innerHTML='<div class="memorygrid">'+arr.map((x,i)=>`<button id="m${i}" onclick="flip(${i})">❔</button>`).join("")+'</div><p>找出兩組相同圖案即可完成。</p>'}
+ if(id==="math"){let x=2+Math.floor(Math.random()*8),y=2+Math.floor(Math.random()*8);p.innerHTML=`<p>${x} × ${y} = ?</p><input id="mathAnswer" type="number"><button onclick="mathCheck(${x*y})">回答</button>`}
+ if(id==="maze"){p.innerHTML='<p>迷宮小挑戰：選擇正確出口！</p><div class="row">'+["左邊","中間","右邊"].map((x,i)=>`<button onclick="mazeCheck(${i})">${x}</button>`).join("")+'</div><p class="muted">小提示：今天幸運出口在中間。</p>'}
+ if(id==="gomoku"){window.gboard=Array(225).fill("");window.gturn="●";window.gmoves=0;drawGomoku()}
+ if(id==="tetris"){p.innerHTML='<p>簡易俄羅斯方塊：按左右移動，按下落下；完成 5 次下落即可過關。</p><canvas id="tetris" width="240" height="300"></canvas><p><button onclick="moveBlock(-1)">⬅️</button> <button onclick="dropBlock()">⬇️ 下落</button> <button onclick="moveBlock(1)">➡️</button></p>';window.tx=4;window.ty=0;window.tcount=0;drawTetris()}
 }
-
-document.querySelectorAll("nav button").forEach(btn=>{
-  btn.addEventListener("click",()=>showTab(btn.dataset.tab));
-});
-
-makeColors();
-updatePreview();
-load();
-</script>
-</body>
-</html>
-
+window.quizAnswer=(i,a)=>{if(i===a){$("play").innerHTML="答對了！";reward(2)}else $("play").innerHTML="再接再厲！正確答案已揭曉，完成本題仍獲得基本獎勵。",reward(0)};
+window.guessAnimal=n=>{let ok=$("guess").value.trim()===n;$("play").innerHTML=ok?"猜對了！":"答案是："+n;reward(ok?2:0)};
+window.rps=i=>{let c=Math.floor(Math.random()*3),win=(i-c+3)%3===1;$("play").innerHTML=`你出 ${["✊","✋","✌️"][i]}，電腦出 ${["✊","✋","✌️"][c]}。${i===c?"平手":win?"你贏了！":"再接再厲！"}`;reward(win?2:0)};
+window.flip=i=>{if(window.flips.includes(i)||window.flips.length>=2)return;$("m"+i).textContent=window.mem[i];window.flips.push(i);if(window.flips.length===2){let [a,b]=window.flips;if(window.mem[a]===window.mem[b]){window.flips=[];if([...document.querySelectorAll(".memorygrid button")].filter(x=>x.textContent!=="❔").length===8){$("play").insertAdjacentHTML("beforeend","<p>配對成功！</p>");reward(2)}}else setTimeout(()=>{if($("m"+a))$("m"+a).textContent="❔";if($("m"+b))$("m"+b).textContent="❔";window.flips=[]},650)}};
+window.mathCheck=n=>{let ok=Number($("mathAnswer").value)===n;$("play").innerHTML=ok?"計算正確！":"答案是 "+n;reward(ok?2:0)};
+window.mazeCheck=i=>{$("play").innerHTML=i===1?"成功走出迷宮！":"哎呀，這條路走不通！";reward(i===1?2:0)};
+function drawGomoku(){let p=$("play");p.innerHTML='<p>你是黑棋 ●，電腦是白棋 ○。連成五顆即獲勝。</p><div class="board">'+window.gboard.map((v,i)=>`<button onclick="gomokuMove(${i})">${v||"·"}</button>`).join("")+'</div><button onclick="startGame(\\'gomoku\\')">重新開始</button>'}
+window.gomokuMove=i=>{if(window.gboard[i]||gameRewarded)return;window.gboard[i]="●";window.gmoves++;if(checkFive(i,"●")){$("play").insertAdjacentHTML("beforeend","<p>你獲勝了！</p>");reward(2);return}let empty=window.gboard.map((v,j)=>v?null:j).filter(v=>v!==null);if(!empty.length)return;let j=empty[Math.floor(Math.random()*empty.length)];window.gboard[j]="○";if(checkFive(j,"○")){$("play").insertAdjacentHTML("beforeend","<p>電腦獲勝，再挑戰一次吧！</p>");reward(0);return}if(window.gmoves>=12){reward(1)}drawGomoku()};
+function checkFive(i,s){let x=i%15,y=Math.floor(i/15);for(let [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let n=1;for(let k=1;k<5;k++){let a=x+dx*k,b=y+dy*k;if(a<0||a>=15||b<0||b>=15||window.gboard[b*15+a]!==s)break;n++}for(let k=1;k<5;k++){let a=x-dx*k,b=y-dy*k;if(a<0||a>=15||b<0||b>=15||window.gboard[b*15+a]!==s)break;n++}if(n>=5)return true}return false}
+function drawTetris(){let c=$("tetris");if(!c)return;let ctx=c.getContext("2d");ctx.fillStyle="#221d35";ctx.fillRect(0,0,240,300);ctx.fillStyle="#9b87f5";ctx.fillRect(window.tx*24,window.ty*24,24,24);ctx.strokeStyle="#fff";ctx.strokeRect(window.tx*24,window.ty*24,24,24)}
+window.moveBlock=d=>{window.tx=Math.max(0,Math.min(9,window.tx+d));drawTetris()};
+window.dropBlock=()=>{window.ty++;window.tcount++;if(window.ty>=11){window.ty=0;window.tx=Math.floor(Math.random()*10)}drawTetris();if(window.tcount>=5){$("play").insertAdjacentHTML("beforeend","<p>完成方塊挑戰！</p>");reward(2)}};
+fillGroups();render();if(!data.pets.length)tab("adopt");if(data.unlocked)tab("ending");
+</script></body></html>'''
+path = "/mnt/data/index.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(f"已建立 {path}，共 {len(html):,} 個字元。")
