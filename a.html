@@ -1,1 +1,570 @@
 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUN LAND｜夢幻寵物樂園</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Microsoft JhengHei",sans-serif;
+  background:#f5efff;
+  color:#51456c;
+}
+header{
+  background:#9b83d7;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h1{margin:0;font-size:30px}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:14px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+button,select,input{
+  font:inherit;
+}
+nav button,.btn{
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  background:#e8ddff;
+  color:#59447f;
+  cursor:pointer;
+}
+nav button.active,.btn.primary{
+  background:#9275d0;
+  color:white;
+}
+button:hover{filter:brightness(.96)}
+main{
+  max-width:1000px;
+  margin:25px auto;
+  padding:0 16px 40px;
+}
+.panel{
+  background:white;
+  padding:22px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px #7660a51a;
+}
+h2{margin-top:0}
+.hidden{display:none!important}
+.pet-display{
+  text-align:center;
+  padding:25px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#f1e9ff,#e4f1ff);
+}
+.pet-avatar{
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  margin:12px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:78px;
+  box-shadow:0 8px 20px #74649a30;
+  animation:bob 2.5s infinite ease-in-out;
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+.stat{
+  background:#f6f1ff;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+}
+.bar{
+  height:13px;
+  border-radius:20px;
+  background:#e8e2f2;
+  overflow:hidden;
+  margin:8px 0;
+}
+.bar div{
+  height:100%;
+  background:#a48ae1;
+  transition:width .3s;
+}
+.actions,.choices{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:15px;
+}
+.field{
+  margin:14px 0;
+}
+.field label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:bold;
+}
+.field input,.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd2f0;
+  border-radius:10px;
+  background:white;
+  color:#51456c;
+}
+.color-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.color-choice{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:3px solid white;
+  box-shadow:0 0 0 1px #ccc;
+  cursor:pointer;
+}
+.color-choice.selected{
+  box-shadow:0 0 0 3px #9578d3;
+}
+.preview{
+  text-align:center;
+  padding:15px;
+  background:#f7f3ff;
+  border-radius:16px;
+}
+.preview .pet-avatar{width:110px;height:110px;font-size:60px}
+.collection{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:12px;
+}
+.pet-card{
+  background:#f6f1ff;
+  border:2px solid transparent;
+  border-radius:15px;
+  padding:15px 8px;
+  text-align:center;
+  cursor:pointer;
+}
+.pet-card.selected{border-color:#9578d3}
+.pet-card .mini{
+  font-size:42px;
+  margin:8px;
+}
+.message{
+  min-height:28px;
+  text-align:center;
+  color:#8564bf;
+  font-weight:bold;
+  margin-top:15px;
+}
+footer{text-align:center;padding:25px;color:#998bad}
+@media(max-width:550px){
+  .stats{grid-template-columns:1fr 1fr}
+  header h1{font-size:24px}
+  nav button{padding:9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌈 FUN LAND</h1>
+  <p>我的夢幻寵物樂園 🐾</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="home">🏡 寵物樂園</button>
+  <button data-tab="create">🎨 創造寵物</button>
+  <button data-tab="collection">📖 寵物圖鑑</button>
+</nav>
+
+<main>
+
+<section id="home" class="tab">
+  <div class="panel">
+    <h2>🐾 我的寵物</h2>
+    <div id="empty">還沒有寵物，快去創造你的第一隻夥伴吧！</div>
+    <div id="petArea" class="hidden">
+      <div class="pet-display">
+        <div id="petAvatar" class="pet-avatar">🐣</div>
+        <h2 id="petName">小寵物</h2>
+        <div id="petStage">🥚 蛋期</div>
+        <p id="petPersonality">期待與你相遇！</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">❤️ 親密度
+          <div id="love">0</div>
+        </div>
+        <div class="stat">🍎 飽足感
+          <div id="food">50</div>
+        </div>
+        <div class="stat">😊 快樂值
+          <div id="happy">50</div>
+        </div>
+      </div>
+
+      <h3>🌱 成長進度</h3>
+      <div class="bar"><div id="growthBar"></div></div>
+      <p id="growthText">0 / 60 經驗值</p>
+
+      <div class="actions">
+        <button class="btn" onclick="care('feed')">🍎 餵食</button>
+        <button class="btn" onclick="care('pat')">❤️ 摸摸</button>
+        <button class="btn" onclick="care('play')">🧸 玩耍</button>
+        <button class="btn" onclick="care('sleep')">💤 睡覺</button>
+      </div>
+      <div id="message" class="message"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🏡 我的寵物收藏</h2>
+    <div id="homeCollection" class="collection"></div>
+  </div>
+</section>
+
+<section id="create" class="tab hidden">
+  <div class="panel">
+    <h2>✨ 創造你的專屬寵物</h2>
+
+    <div class="preview">
+      <div id="previewAvatar" class="pet-avatar">🐰</div>
+      <h3 id="previewName">我的寵物</h3>
+      <p>即時預覽你的創作！</p>
+    </div>
+
+    <div class="field">
+      <label>🐾 寵物名字</label>
+      <input id="nameInput" maxlength="16"
+        placeholder="幫寵物取個名字"
+        oninput="updatePreview()">
+    </div>
+
+    <div class="field">
+      <label>① 選擇寵物種類</label>
+      <select id="species" onchange="updatePreview()">
+        <option value="🐰">兔子 🐰</option>
+        <option value="🐱">貓咪 🐱</option>
+        <option value="🐻">小熊 🐻</option>
+        <option value="🦊">狐狸 🦊</option>
+        <option value="🐶">狗狗 🐶</option>
+        <option value="🐼">熊貓 🐼</option>
+        <option value="🐸">青蛙 🐸</option>
+        <option value="🐉">小龍 🐉</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>② 選擇身體顏色</label>
+      <div id="colors" class="color-options"></div>
+    </div>
+
+    <div class="field">
+      <label>③ 選擇外觀風格</label>
+      <select id="style" onchange="updatePreview()">
+        <option value="🍡 Q版可愛風">🍡 Q版可愛風</option>
+        <option value="🎨 手繪插畫風">🎨 手繪插畫風</option>
+        <option value="👾 像素遊戲風">👾 像素遊戲風</option>
+        <option value="✨ 奇幻魔法風">✨ 奇幻魔法風</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>④ 選擇配件</label>
+      <select id="accessory" onchange="updatePreview()">
+        <option value="">不戴配件</option>
+        <option value="🎀">🎀 蝴蝶結</option>
+        <option value="👑">👑 皇冠</option>
+        <option value="🧣">🧣 圍巾</option>
+        <option value="⭐">⭐ 星星髮夾</option>
+        <option value="🪽">🪽 小翅膀</option>
+        <option value="🌸">🌸 花朵</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="randomPet()">🎲 隨機生成</button>
+      <button class="btn primary" onclick="createPet()">💜 創造我的寵物</button>
+    </div>
+    <div id="createMessage" class="message"></div>
+  </div>
+</section>
+
+<section id="collection" class="tab hidden">
+  <div class="panel">
+    <h2>📖 我的寵物圖鑑</h2>
+    <p>收藏所有你創造的小夥伴！</p>
+    <div id="bookCollection" class="collection"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  FUN LAND © 2026 ｜ 每一份陪伴都值得珍惜 💜
+</footer>
+
+<script>
+const colorList = [
+  {name:"粉紅",value:"#ffc8dc"},
+  {name:"天空藍",value:"#b9ddff"},
+  {name:"薰衣草",value:"#d6c4ff"},
+  {name:"奶油黃",value:"#fff0b8"},
+  {name:"薄荷綠",value:"#bdebd2"},
+  {name:"奶茶色",value:"#e8cbb1"},
+  {name:"白色",value:"#ffffff"},
+  {name:"紫羅蘭",value:"#bd9ce9"}
+];
+
+let pets = [];
+let activeId = null;
+let selectedColor = colorList[2].value;
+
+function save(){
+  localStorage.setItem("funLandPets",JSON.stringify(pets));
+  localStorage.setItem("funLandActive",activeId);
+}
+
+function load(){
+  try{
+    pets=JSON.parse(localStorage.getItem("funLandPets"))||[];
+    activeId=localStorage.getItem("funLandActive");
+  }catch(e){
+    pets=[];
+    activeId=null;
+  }
+  if(!pets.some(p=>p.id===activeId)) activeId=pets[0]?.id||null;
+  render();
+}
+
+function current(){
+  return pets.find(p=>p.id===activeId);
+}
+
+function stage(p){
+  if(p.xp>=60) return {name:"成年期",emoji:p.species,limit:60};
+  if(p.xp>=30) return {name:"成長期",emoji:p.species,limit:60};
+  if(p.xp>=10) return {name:"幼年期",emoji:p.species,limit:60};
+  return {name:"蛋期",emoji:"🥚",limit:60};
+}
+
+function avatar(p){
+  const s=stage(p);
+  if(s.name==="蛋期") return "🥚";
+  return s.emoji;
+}
+
+function render(){
+  const p=current();
+  document.getElementById("empty").classList.toggle("hidden",!!p);
+  document.getElementById("petArea").classList.toggle("hidden",!p);
+
+  if(p){
+    const s=stage(p);
+    const avatarEl=document.getElementById("petAvatar");
+    avatarEl.textContent=avatar(p)+(p.accessory||"");
+    avatarEl.style.background=p.color;
+    document.getElementById("petName").textContent=p.name;
+    document.getElementById("petStage").textContent=
+      "🌱 "+s.name+" ｜ "+p.style;
+    document.getElementById("petPersonality").textContent=
+      "已經陪伴你 "+p.days+" 次互動 💜";
+    document.getElementById("love").textContent=p.love;
+    document.getElementById("food").textContent=p.food;
+    document.getElementById("happy").textContent=p.happy;
+    document.getElementById("growthBar").style.width=
+      Math.min(p.xp/60*100,100)+"%";
+    document.getElementById("growthText").textContent=
+      p.xp+" / 60 經驗值";
+  }
+
+  renderCollection();
+}
+
+function renderCollection(){
+  const html=pets.map(p=>`
+    <div class="pet-card ${p.id===activeId?"selected":""}"
+      onclick="selectPet('${p.id}')">
+      <div class="mini">${avatar(p)}${p.accessory||""}</div>
+      <strong>${escapeHTML(p.name)}</strong>
+      <div>${stage(p).name}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("homeCollection").innerHTML=
+    html||"還沒有收藏的寵物。";
+  document.getElementById("bookCollection").innerHTML=
+    html||"你的圖鑑還是空的喔！";
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function selectPet(id){
+  activeId=id;
+  save();
+  render();
+  showTab("home");
+}
+
+function care(action){
+  const p=current();
+  if(!p)return;
+
+  let msg="";
+  if(action==="feed"){
+    p.food=Math.min(100,p.food+15);
+    p.xp+=3;
+    msg="🍎 好好吃！謝謝你照顧我！";
+  }
+  if(action==="pat"){
+    p.love=Math.min(100,p.love+10);
+    p.xp+=3;
+    msg="❤️ 好溫暖！我最喜歡你的摸摸！";
+  }
+  if(action==="play"){
+    p.happy=Math.min(100,p.happy+15);
+    p.xp+=5;
+    msg="🧸 今天玩得好開心！";
+  }
+  if(action==="sleep"){
+    p.food=Math.max(0,p.food-3);
+    p.happy=Math.min(100,p.happy+8);
+    p.xp+=2;
+    msg="💤 睡了一個舒服的覺！";
+  }
+
+  p.xp=Math.min(60,p.xp);
+  p.days++;
+  document.getElementById("message").textContent=msg;
+
+  save();
+  render();
+}
+
+function makeColors(){
+  document.getElementById("colors").innerHTML=
+    colorList.map(c=>`
+      <button class="color-choice ${selectedColor===c.value?"selected":""}"
+        style="background:${c.value}"
+        title="${c.name}"
+        aria-label="${c.name}"
+        onclick="chooseColor('${c.value}')"></button>
+    `).join("");
+}
+
+function chooseColor(color){
+  selectedColor=color;
+  makeColors();
+  updatePreview();
+}
+
+function updatePreview(){
+  const emoji=document.getElementById("species").value;
+  const accessory=document.getElementById("accessory").value;
+  const name=document.getElementById("nameInput").value||"我的寵物";
+  const el=document.getElementById("previewAvatar");
+
+  el.textContent=emoji+accessory;
+  el.style.background=selectedColor;
+  document.getElementById("previewName").textContent=name;
+}
+
+function randomPet(){
+  const species=document.getElementById("species");
+  const style=document.getElementById("style");
+  const accessory=document.getElementById("accessory");
+  const names=["星星","奶糖","布丁","泡泡","棉花","月月"];
+
+  species.selectedIndex=Math.floor(Math.random()*species.options.length);
+  style.selectedIndex=Math.floor(Math.random()*style.options.length);
+  accessory.selectedIndex=Math.floor(Math.random()*accessory.options.length);
+  selectedColor=colorList[Math.floor(Math.random()*colorList.length)].value;
+  document.getElementById("nameInput").value=
+    names[Math.floor(Math.random()*names.length)];
+  makeColors();
+  updatePreview();
+  document.getElementById("createMessage").textContent=
+    "🎲 新的寵物組合誕生了！";
+}
+
+function createPet(){
+  const name=document.getElementById("nameInput").value.trim();
+  if(!name){
+    document.getElementById("createMessage").textContent=
+      "請先幫寵物取個名字喔！";
+    return;
+  }
+
+  const p={
+    id:Date.now().toString()+Math.random().toString(16).slice(2),
+    name:name,
+    species:document.getElementById("species").value,
+    color:selectedColor,
+    style:document.getElementById("style").value,
+    accessory:document.getElementById("accessory").value,
+    xp:0,
+    love:0,
+    food:50,
+    happy:50,
+    days:0
+  };
+
+  pets.push(p);
+  activeId=p.id;
+  save();
+  render();
+  showTab("home");
+
+  document.getElementById("createMessage").textContent=
+    "🎉 "+name+" 加入你的寵物樂園了！";
+}
+
+function showTab(tab){
+  document.querySelectorAll(".tab").forEach(el=>
+    el.classList.add("hidden")
+  );
+  document.getElementById(tab).classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.tab===tab);
+  });
+}
+
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.addEventListener("click",()=>showTab(btn.dataset.tab));
+});
+
+makeColors();
+updatePreview();
+load();
+</script>
+</body>
+</html>
+
